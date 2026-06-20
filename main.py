@@ -299,17 +299,53 @@ def _create_camera(target_w, target_h, preferred_device_idx, preferred_output_id
     raise RuntimeError("No working screen-capture device found (tried all GPU adapters/outputs)")
 
 
-def run_aimbot():
-    game_title = "Roblox"
+def _find_roblox_window():
+    """Locate the actual Roblox game client window.
 
+    getWindowsWithTitle does a substring match, so on this project it also
+    matches the editor / File Explorer windows that contain "Roblox" in their
+    title (the project folder is "Roblox-Sniper-Arena-Aim-Assist"). The real
+    game client's title is exactly "Roblox", so prefer an exact match and
+    explicitly skip known non-game windows.
+    """
+    EXCLUDE = ("visual studio code", "explorer", "- roblox-sniper",
+               "main.py", ".py", "notepad", "chrome", "firefox", "edge",
+               "discord", "settings")
+
+    candidates = [w for w in gw.getAllWindows()
+                  if w.title and "roblox" in w.title.lower()]
+
+    # Drop obvious non-game windows (editors, browsers, file manager, etc.).
+    candidates = [w for w in candidates
+                  if not any(bad in w.title.lower() for bad in EXCLUDE)]
+
+    # The game client titles its window exactly "Roblox".
+    exact = [w for w in candidates if w.title.strip().lower() == "roblox"]
+    if exact:
+        candidates = exact
+
+    # Prefer a visible, non-minimized, reasonably sized window.
+    def viable(w):
+        try:
+            return (not w.isMinimized) and w.width > 200 and w.height > 200
+        except Exception:
+            return False
+
+    visible = [w for w in candidates if viable(w)]
+    if visible:
+        # Largest area is almost certainly the game viewport.
+        return max(visible, key=lambda w: w.width * w.height)
+    return candidates[0] if candidates else None
+
+
+def run_aimbot():
     cfg.status       = "Searching for Roblox..."
     cfg.status_color = "orange"
 
     try:
-        windows = gw.getWindowsWithTitle(game_title)
-        if not windows:
-            raise RuntimeError(f"Window '{game_title}' not found — make sure Roblox is open.")
-        game_window = windows[0]
+        game_window = _find_roblox_window()
+        if game_window is None:
+            raise RuntimeError("Roblox game window not found — make sure the Roblox client is open and in-game.")
 
         # Detect which monitor the window is currently on, so multi-monitor
         # setups capture from the right output instead of always the primary.
