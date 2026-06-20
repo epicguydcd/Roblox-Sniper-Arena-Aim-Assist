@@ -1,0 +1,6 @@
+bettercam
+opencv-python
+keyboard
+numpy
+pygetwindow
+pywin32
