@@ -81,7 +81,7 @@ If your game has an ESP/visual-customization settings menu (a common menu style 
 **1. Clone the repository**
 
 ```bash
-git clone [https://github.com/your-username/your-repo-name.git](https://github.com/epicguydcd/Roblox-Sniper-Arena-Aim-Assist.git)
+git clone https://github.com/epicguydcd/Roblox-Sniper-Arena-Aim-Assist.git
 cd Roblox-Sniper-Arena-Aim-Assist
 ```
 
