@@ -85,7 +85,7 @@ git clone https://github.com/epicguydcd/Roblox-Sniper-Arena-Aim-Assist.git
 cd Roblox-Sniper-Arena-Aim-Assist
 ```
 
-**2. (Recommended) Create a virtual environment**
+**2. (Not necessary) Create a virtual environment**
 
 ```bash
 python -m venv venv
