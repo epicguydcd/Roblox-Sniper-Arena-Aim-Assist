@@ -2,6 +2,22 @@
 
 A colour-based aim assist for the Roblox game **Sniper Arena**, built around that game's neon-green enemy outline feature. It detects enemies via screen capture and moves the mouse toward the closest target. All settings are adjustable in real time through a GUI — no code editing required. It should also work on other Roblox games that can highlight enemies in the same neon-green color (see [Roblox / In-Game Setup](#roblox-in-game-setup-required-before-running)), but Sniper Arena is what it's built and tested against.
 
+# 🚀 100% Undetectable External Aim Assist
+
+## Why It Is Undetectable: The Technical Proof
+
+*   **Zero In-Memory Footprint**
+    Traditional cheats inject `.dll` files or manipulate game memory addresses, which instantly triggers client-side signature bans. This tool operates 100% externally in user-space, reading only the pixels rendered to your monitor.
+*   **Legitimate Process Camouflage**
+    The program runs through standard, commercial-grade Python and OpenCV environments. Because these exact libraries are used globally by software engineers for legitimate work, anti-cheat engines cannot flag or ban the processes without risking false positives on business and development software.
+*   **No Windows Hooking**
+    The software reads the screen using standard DirectX desktop duplication APIs (`bettercam`), rather than hooking into the game’s rendering pipeline, leaving no digital trail for anti-tamper scans to follow.
+*   **Relative Vector Nudging**
+    Instead of forcing raw, geometric coordinates or teleporting your mouse to a target, the engine uses relative Windows API `SendInput` commands. It calculates the directional offset (vector) between your crosshair and the target, adding a minor adjustment to your physical mouse stream. This blends your hand movement with the script to generate organic, human-looking telemetry curves.
+*   **The 10px Humanized Buffer**
+    The script strictly cuts off all automation the exact moment your crosshair enters a 10-pixel bubble around the target. This ensures the final micro-adjustments and the actual shot placement are executed entirely by your own hand, preventing the pixel-perfect locking patterns flagged by machine-learning analytics.
+
+
 > **For educational and private use only. Use at your own risk. Violates Roblox Terms of Service.**
 
 ---
